@@ -1025,6 +1025,9 @@
         button('📂 JSON 파일 불러오기', () => document.getElementById('file-json').click()))));
   }
 
+  /** 팝업 아래쪽 만든이 표시 */
+  UI.credit = () => el('span', { class: 'credit' }, '부스 배치 시뮬레이터 · 만든이: 강형권 선생님');
+
   /* ---------------------------------------------------------------
    * 조작 방법 팝업 ([조작방법] 버튼 또는 ? 키)
    * ------------------------------------------------------------- */
@@ -1063,7 +1066,7 @@
         tr([k('Ctrl+S')], '바로 저장 (평소에는 고칠 때마다 자동 저장)')),
       el('p', { class: 'hint' }, '빨간색으로 보이면 다른 물체와 겹치거나 부스·벽 밖으로 나간 상태입니다. 테이블을 먼저 선택한 뒤 작품을 추가하면 그 위에 놓입니다.'),
       el('div', { class: 'modal-actions help-foot' },
-        el('span', { class: 'credit' }, '부스 배치 시뮬레이터 · 만든이: 강형권 선생님'),
+        UI.credit(),
         button('닫기', () => UI.closeModal(), 'primary')),
     );
     modal.hidden = false;
@@ -1135,8 +1138,10 @@
         mf('비밀번호', pw, '이 배치를 열고 고칠 때 필요합니다. 함께 작업할 선생님과 공유하세요. 이 브라우저에는 기억되어 다시 묻지 않습니다.'),
         mf('비밀번호 확인', pw2)) : el('p', { class: 'hint' }, '지금은 파일로 열어서 클라우드 저장을 쓸 수 없습니다. 이 브라우저에만 자동 저장됩니다.'),
       err,
-      el('div', { class: 'modal-actions' },
-        button('취소', () => UI.closeModal(), ''),
+      el('div', { class: 'modal-actions help-foot' },
+        UI.credit(),
+        el('div', { class: 'btn-row', style: { marginTop: 0 } },
+          button('취소', () => UI.closeModal(), ''),
         button('만들기', () => {
           const name = title.value.trim();
           if (!name) { err.textContent = '배치 이름을 입력하세요'; title.focus(); return; }
@@ -1147,7 +1152,7 @@
           BS.app.newBooth(cfg.shape, w, d, h, cfg.demo, name);
           if (cloud) BS.cloud.create(name, pw.value);
           else BS.toast(`"${name}" 을(를) 만들었습니다`);
-        }, 'primary')),
+        }, 'primary'))),
     );
     modal.hidden = false;
     setTimeout(() => title.focus(), 50);

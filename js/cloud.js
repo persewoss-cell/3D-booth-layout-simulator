@@ -450,12 +450,12 @@
     card.append(el('h2', { id: 'modal-title' }, '불러오기'));
     if (!C.available()) {
       card.append(el('p', { class: 'muted' }, '지금은 파일로 열어서 클라우드 목록을 볼 수 없습니다. 저장해 둔 JSON 파일을 여세요.'),
-        el('div', { class: 'modal-actions' }, close, jsonBtn));
+        el('div', { class: 'modal-actions help-foot' }, BS.ui.credit(), el('div', { class: 'btn-row', style: { marginTop: 0 } }, close, jsonBtn)));
       modal.hidden = false;
       return;
     }
     card.append(el('p', { class: 'muted' }, '열 배치를 고르세요. 처음 여는 배치는 비밀번호를 물어보고, 그다음부터는 이 브라우저가 기억합니다.'),
-      search, list, el('div', { class: 'modal-actions' }, jsonBtn, close));
+      search, list, el('div', { class: 'modal-actions help-foot' }, BS.ui.credit(), el('div', { class: 'btn-row', style: { marginTop: 0 } }, jsonBtn, close)));
     modal.hidden = false;
     setTimeout(() => search.focus(), 30);
     let docs = [];

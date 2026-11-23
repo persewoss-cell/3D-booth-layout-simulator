@@ -222,6 +222,8 @@
       return;
     }
     if (mod && key === 'y') { e.preventDefault(); BS.history.redo(); return; }
+    // 팝업은 입력칸에 글자를 쓰는 중에도 Esc 로 닫기
+    if (key === 'escape' && !document.getElementById('modal').hidden) { BS.ui.closeModal(); return; }
     if (BS.isTyping()) return;
     if (mod && key === 'd') { e.preventDefault(); BS.app.duplicate(); return; }
     if (mod && key === 's') { e.preventDefault(); if (BS.cloud.available()) BS.cloud.save({ manual: true }); else BS.storage.exportJSON(); return; }
