@@ -1062,7 +1062,9 @@
         tr([k('Ctrl+Shift+Z')], '다시실행'),
         tr([k('Ctrl+S')], '바로 저장 (평소에는 고칠 때마다 자동 저장)')),
       el('p', { class: 'hint' }, '빨간색으로 보이면 다른 물체와 겹치거나 부스·벽 밖으로 나간 상태입니다. 테이블을 먼저 선택한 뒤 작품을 추가하면 그 위에 놓입니다.'),
-      el('div', { class: 'modal-actions' }, button('닫기', () => UI.closeModal(), 'primary')),
+      el('div', { class: 'modal-actions help-foot' },
+        el('span', { class: 'credit' }, '부스 배치 시뮬레이터 · 만든이: 강형권 선생님'),
+        button('닫기', () => UI.closeModal(), 'primary')),
     );
     modal.hidden = false;
   };
